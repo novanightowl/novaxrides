@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Dashboard - NovaXRides</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="staff_dashboard.html" class="logo">
+                    <i class="fas fa-user-shield logo-icon"></i>
+                    <span>NovaXRides Staff</span>
+                </a>
+                <div class="nav-links">
+                    <a href="#" id="logout-btn">Logout (<span id="staff-email"></span>)</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container dashboard-container">
+        <aside class="dashboard-sidebar staff-sidebar">
+            <nav class="sidebar-nav">
+                <a href="#users" class="admin-tab active" data-target="users-content"><i class="fas fa-users"></i> User Management</a>
+                <a href="#verifications" class="admin-tab" data-target="verifications-content"><i class="fas fa-user-check"></i> User Verifications</a>
+                <a href="#car-verifications" class="admin-tab" data-target="car-verifications-content"><i class="fas fa-car"></i> Car Verifications</a>
+                <a href="#trips" class="admin-tab" data-target="trips-content"><i class="fas fa-route"></i> All Trips</a>
+                <a href="#queries" class="admin-tab" data-target="queries-content"><i class="fas fa-headset"></i> Support Queries</a>
+            </nav>
+        </aside>
+
+        <section class="dashboard-content">
+            <div id="users-content" class="admin-content-panel active">
+                <h1>User Management</h1>
+                <div class="card table-container">
+                    <table id="users-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div id="verifications-content" class="admin-content-panel">
+                <h1>User Verification Queue</h1>
+                <div class="card table-container">
+                    <table id="verifications-table">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Document Type</th>
+                                <th>Submitted</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="verifications-table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div id="car-verifications-content" class="admin-content-panel">
+                <h1>Car Verification Queue</h1>
+                <div class="card table-container">
+                    <table id="car-verifications-table">
+                        <thead>
+                            <tr>
+                                <th>Driver</th>
+                                <th>Vehicle</th>
+                                <th>Reg. No.</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="car-verifications-table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="trips-content" class="admin-content-panel">
+                <h1>All Trips</h1>
+                <div class="card table-container">
+                    <table id="trips-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Driver</th>
+                                <th>Route</th>
+                                <th>Date</th>
+                                <th>Rider(s)</th>
+                                <th>Status</th>
+                                <th>Price</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="trips-table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="queries-content" class="admin-content-panel">
+                <h1>Support Queries</h1>
+                <div class="card table-container">
+                     <table id="queries-table">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Subject</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="queries-table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="assets/js/staff.js"></script>
+</body>
+</html>

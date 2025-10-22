@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - NovaXRides</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/booking.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-route logo-icon"></i>
+                    <span>novaXrides</span>
+                </a>
+                 <div class="nav-links">
+                    <a href="rider_dashboard.html">Dashboard</a>
+                    <a href="#" id="logout-btn">Logout</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="page-form-container">
+            <h1>Secure Payment</h1>
+            <p>Enter your payment details to confirm your booking.</p>
+
+            <div class="payment-layout">
+                <div class="card payment-form-card">
+                    <form id="payment-form">
+                        <div id="form-message"></div>
+                        <div class="input-group">
+                            <label for="card-name">Name on Card</label>
+                            <input type="text" id="card-name" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="card-number">Card Number</label>
+                            <input type="text" id="card-number" placeholder="•••• •••• •••• ••••" required>
+                        </div>
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label for="card-expiry">Expiry Date</label>
+                                <input type="text" id="card-expiry" placeholder="MM / YY" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="card-cvc">CVC</label>
+                                <input type="text" id="card-cvc" placeholder="•••" required>
+                            </div>
+                        </div>
+                        <p class="secure-info"><i class="fas fa-lock"></i> All transactions are secure and encrypted by PayGate.</p>
+                        <button type="submit" class="submit-btn" id="pay-now-btn">Pay Now</button>
+                    </form>
+                </div>
+
+                <div class="card payment-summary-card">
+                    <h3>Booking Summary</h3>
+                    <div id="booking-summary">
+                        <p>Loading booking details...</p>
+                    </div>
+                     <ul class="breakdown-list" id="payment-cost-breakdown">
+                        </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="assets/js/payment.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - NovaXRides</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-route logo-icon"></i>
+                    <span>novaXrides</span>
+                </a>
+                <div class="nav-links">
+                    <a href="signup.html">Sign Up</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="auth-form-container">
+            <h1>Welcome Back</h1>
+            <p>Log in to access your account.</p>
+            
+            <form id="login-form" class="auth-form">
+                <div id="form-message"></div>
+                <div class="input-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="submit-btn" id="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Log In
+                </button>
+            </form>
+            <div class="auth-switch">
+                <p>Don't have an account? <a href="signup.html">Sign up here</a>.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="assets/js/auth.js"></script>
+</body>
+</html>

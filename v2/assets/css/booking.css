@@ -1,0 +1,89 @@
+/*
+ * File: booking.css
+ * Purpose: Styles for booking flows.
+ * UPDATED: Removed styles for obsolete trip-card. Added mover item list styles.
+*/
+
+.page-form-container, .search-results-container, .booking-details-container {
+    max-width: 900px;
+    margin: var(--spacing-lg) auto;
+}
+
+.page-form-container .card, .booking-details-container .card {
+    margin-top: var(--spacing-lg);
+}
+
+/* Booking Details Page */
+.trip-details-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--spacing-lg);
+    align-items: flex-start;
+}
+.trip-main-info .route-info { padding: var(--spacing-md) 0; }
+.location-point { display: flex; align-items: center; gap: var(--spacing-sm); font-weight: 500;}
+.route-line { height: 40px; width: 2px; background: var(--border-color); margin: var(--spacing-sm) 0 var(--spacing-sm) 7px; }
+.trip-meta { display: flex; gap: var(--spacing-lg); color: var(--text-secondary); padding-top: var(--spacing-md); border-top: 1px solid var(--border-color); }
+
+.driver-info .driver-profile { display: flex; align-items: center; gap: var(--spacing-md); margin-bottom: var(--spacing-md); }
+.driver-profile .profile-avatar { font-size: 3rem; color: var(--primary); }
+.driver-profile h4 { margin: 0; }
+.rating { font-size: 0.9rem; color: var(--text-secondary); }
+.rating i { color: var(--primary); }
+
+.cost-breakdown .breakdown-list { list-style: none; margin: 0 0 var(--spacing-md); }
+.breakdown-list li { display: flex; justify-content: space-between; padding: var(--spacing-sm) 0; border-bottom: 1px solid var(--border-color);}
+.breakdown-list li:last-child { border: none; }
+.breakdown-list li.subtotal { font-weight: bold; }
+.breakdown-list li.total { font-weight: bold; font-size: 1.2rem; color: var(--secondary); padding-top: var(--spacing-md); }
+
+/* Post Trip & Book Move */
+.cost-preview { background-color: var(--background); margin-top: var(--spacing-lg); }
+.option-selector { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md); }
+.option-card { border: 2px solid var(--border-color); border-radius: var(--border-radius-md); padding: var(--spacing-md); text-align: center; cursor: pointer; }
+.option-card.selected { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(255, 199, 39, 0.3); }
+.option-card i { font-size: 2rem; color: var(--primary); margin-bottom: var(--spacing-sm); }
+.option-card h4 { margin: 0 0 var(--spacing-sm); }
+.option-card p { font-size: 0.9rem; color: var(--text-secondary); }
+
+/* Mover Item List Summary */
+#item-list-summary {
+    background: var(--background);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-md);
+}
+#item-list-summary h4 {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: var(--spacing-sm);
+}
+#item-list-summary ul {
+    list-style: none;
+    padding-left: 0;
+}
+#item-list-summary li {
+    padding: 4px 0;
+}
+#item-list-summary li strong {
+    color: var(--secondary);
+}
+
+
+/* Payment Page */
+.payment-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--spacing-lg);
+    align-items: flex-start;
+}
+.secure-info {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    text-align: center;
+    margin-top: var(--spacing-md);
+}
+
+@media (max-width: 768px) {
+    .trip-details-grid, .payment-layout {
+        grid-template-columns: 1fr;
+    }
+}

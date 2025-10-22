@@ -1,0 +1,40 @@
+novaXrides/
+├── README.md
+├── index.html
+├── login.html
+├── signup.html
+├── verification.html
+├── onboarding.html
+├── rider_dashboard.html
+├── driver_dashboard.html
+├── book_ride.html         # Confirmation page now
+├── post_trip.html         # Driver posts route here
+├── book_move.html         # Mover request page
+├── moving_details.html    # Mover confirmation page
+├── my_vehicles.html       # NEW: Driver's vehicle list
+├── add_vehicle.html       # NEW: Form to add a vehicle
+├── payment.html
+├── staff_dashboard.html   # NEW: Replaces admin_dashboard.html
+├── assets/
+│   ├── css/
+│   │   ├── style.css
+│   │   ├── auth.css
+│   │   ├── dashboard.css
+│   │   └── booking.css
+│   └── js/
+│       ├── main.js
+│       ├── auth.js
+│       ├── calculator.js
+│       ├── booking.js
+│       ├── payment.js
+│       ├── vehicle.js     # NEW: Handles vehicle pages
+│       └── staff.js       # NEW: Handles staff dashboard
+└── api/
+    ├── database.sql       # Updated schema
+    ├── config.php         # Updated config constants
+    ├── auth.php
+    ├── trips.php          # Updated cost/matching logic
+    ├── payments.php       # Updated split logic
+    ├── staff.php          # NEW: Backend for staff dashboard
+    ├── vehicles.php       # NEW: Backend for vehicle management
+    └── webhook.php        # NEW: Payment gateway webhook handler

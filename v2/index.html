@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaXRides - Share Costs on Long-Distance Rides & Moves</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-route logo-icon"></i>
+                    <span>novaXrides</span>
+                </a>
+                <div class="nav-links">
+                    <a href="post_trip.html"><i class="fas fa-plus-circle"></i> Offer a Ride</a>
+                    <a href="book_move.html"><i class="fas fa-truck-moving"></i> Book a Move</a>
+                    <a href="login.html" id="login-nav-link"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    <a href="rider_dashboard.html" class="profile-link" id="profile-nav-link" style="display: none;">
+                        <i class="fas fa-user"></i> Dashboard
+                    </a>
+                </div>
+                <button class="mobile-nav-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+    
+    <div class="mobile-nav-overlay" id="mobileOverlay"></div>
+    <div class="mobile-nav-panel" id="mobileNav">
+        <button class="mobile-nav-close" id="closeMobileNav">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="mobile-nav-links">
+            <a href="post_trip.html"><i class="fas fa-plus-circle"></i> Offer a Ride</a>
+            <a href="book_move.html"><i class="fas fa-truck-moving"></i> Book a Move</a>
+            <a href="login.html" id="mobile-login-link"><i class="fas fa-sign-in-alt"></i> Login</a>
+            <a href="rider_dashboard.html" class="profile-link" id="mobile-profile-link" style="display: none;">
+                <i class="fas fa-user"></i> Dashboard
+            </a>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Share the journey, <span>split the cost</span></h1>
+                <p>Fair, transparent cost-sharing for your long-distance trips. Or, book a fixed-price move with Promover.</p>
+                
+                <div class="service-toggle">
+                    <div class="service-option active" id="ride-option">
+                        <i class="fas fa-car service-icon"></i>
+                        <div class="service-name">Request a Ride</div>
+                    </div>
+                    <div class="service-option" id="move-option">
+                        <i class="fas fa-truck-moving service-icon"></i>
+                        <div class="service-name">Book a Move</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <div class="map-container" id="ride-booking-section">
+            <div class="map-card">
+                <div class="map-placeholder">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <p>Interactive Map Display</p>
+                </div>
+            </div>
+            
+            <div class="form-container" id="booking-form-container">
+                <form id="ride-request-form">
+                    <h2 class="form-title" id="form-title">Request a Cost-Shared Ride</h2>
+                    <div id="form-message"></div>
+                    
+                    <div class="form-grid">
+                        <div class="input-group input-icon">
+                            <label for="pickup-location">Pickup Location</label>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <input type="text" id="pickup-location" placeholder="Enter pickup address" required>
+                        </div>
+                        
+                        <div class="input-group input-icon">
+                            <label for="dropoff-location">Dropoff Location</label>
+                            <i class="fas fa-flag"></i>
+                            <input type="text" id="dropoff-location" placeholder="Enter dropoff address" required>
+                        </div>
+                        
+                        <div class="input-group input-icon">
+                            <label for="date">Date</label>
+                            <i class="fas fa-calendar"></i>
+                            <input type="date" id="date" required>
+                        </div>
+                        
+                        <div class="input-group input-icon">
+                            <label for="time">Time</label>
+                            <i class="fas fa-clock"></i>
+                            <input type="time" id="time" required>
+                        </div>
+                        
+                        <div class="input-group" id="passenger-section">
+                            <label for="passengers">Passengers</label>
+                            <select id="passengers">
+                                <option value="1">1 Passenger</option>
+                                <option value="2">2 Passengers</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" id="request-btn">
+                        <i class="fas fa-paper-plane"></i> Request Ride
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="color: white; margin-bottom: 20px; display: inline-block;">
+                        <i class="fas fa-route logo-icon"></i>
+                        <span>novaXrides</span>
+                    </a>
+                    <p style="margin: 20px 0; color: #cbd5e1; line-height: 1.7;">
+                        Affordable, transparent cost-sharing for rides and moving services.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Services</h3>
+                    <div class="footer-links">
+                        <a href="index.html"><i class="fas fa-chevron-right"></i> RideShare</a>
+                        <a href="book_move.html"><i class="fas fa-chevron-right"></i> Promover</a>
+                        <a href="post_trip.html"><i class="fas fa-chevron-right"></i> Offer a Ride</a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Company</h3>
+                    <div class="footer-links">
+                        <a href="#"><i class="fas fa-chevron-right"></i> About Us</a>
+                        <a href="#"><i class="fas fa-chevron-right"></i> Careers</a>
+                        <a href="#"><i class="fas fa-chevron-right"></i> Press</a>
+                        <a href="#"><i class="fas fa-chevron-right"></i> Contact</a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Support</h3>
+                    <div class="footer-links">
+                        <a href="#"><i class="fas fa-chevron-right"></i> Help Center</a>
+                        <a href="#"><i class="fas fa-chevron-right"></i> Safety</a>
+                        <a href="#"><i class="fas fa-chevron-right"></i> Terms of Service</a>
+                        <a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2025 novaXrides. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

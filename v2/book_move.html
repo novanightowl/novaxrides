@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Move - NovaXRides</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/booking.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-route logo-icon"></i>
+                    <span>novaXrides</span>
+                </a>
+                <div class="nav-links">
+                    <a href="rider_dashboard.html">Dashboard</a>
+                    <a href="#" id="logout-btn">Logout</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="map-container">
+            <div class="map-card">
+                <div class="map-placeholder">
+                    <i class="fas fa-truck-moving"></i>
+                    <p>Mover Service Area</p>
+                </div>
+            </div>
+            
+            <div class="form-container">
+                <form id="book-move-form">
+                    <h2 class="form-title">Request a Mover</h2>
+                    <div id="form-message"></div>
+                    
+                    <h3>1. Route & Date</h3>
+                    <div class="form-grid">
+                        <div class="input-group input-icon" style="grid-column: span 2;">
+                            <label for="move-origin">Move From (Pickup)</label>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <input type="text" id="move-origin" placeholder="Enter pickup address" required>
+                        </div>
+                        
+                        <div class="input-group input-icon" style="grid-column: span 2;">
+                            <label for="move-destination">Move To (Dropoff)</label>
+                            <i class="fas fa-flag"></i>
+                            <input type="text" id="move-destination" placeholder="Enter dropoff address" required>
+                        </div>
+                        
+                        <div class="input-group input-icon">
+                            <label for="move-date">Date</label>
+                            <i class="fas fa-calendar"></i>
+                            <input type="date" id="move-date" required>
+                        </div>
+                        
+                        <div class="input-group input-icon">
+                            <label for="move-time">Time</label>
+                            <i class="fas fa-clock"></i>
+                            <input type="time" id="move-time" required>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                         <label>
+                            <input type="checkbox" id="move-asap">
+                            ASAP (Within 30-60 minutes)
+                        </label>
+                    </div>
+
+                    <h3 style="margin-top: var(--spacing-lg);">2. What are you moving?</h3>
+                    <div class="input-group">
+                        <label for="room-select">Add rooms to list items</label>
+                        <select id="room-select">
+                            <option value="">Select a room...</option>
+                            <option value="Bedroom">Bedroom</option>
+                            <option value="Living Room">Living Room</option>
+                            <option value="Kitchen">Kitchen</option>
+                            <option value="Dining Room">Dining Room</option>
+                            <option value="Office">Office</option>
+                            <option value="Garage">Garage</option>
+                            <option value="Storage">Storage</option>
+                            <option value="Other">Other</option>
+                        </select>
+                         <small>Select a room to add an item list for it below.</small>
+                    </div>
+                    <div id="room-items-container">
+                        </div>
+
+                    <h3 style="margin-top: var(--spacing-lg);">3. Options</h3>
+                    <div class="input-group">
+                        <label>Select Vehicle Size</label>
+                        <div class="option-selector">
+                            <div class="option-card" data-value="van">
+                                <i class="fas fa-truck-pickup"></i>
+                                <h4>Bakkie / Van</h4>
+                                <p>Small moves, few items</p>
+                            </div>
+                             <div class="option-card" data-value="truck">
+                                <i class="fas fa-truck"></i>
+                                <h4>Large Truck</h4>
+                                <p>Apartment moves</p>
+                            </div>
+                        </div>
+                        <input type="hidden" id="vehicle-type" required>
+                    </div>
+                     <div class="input-group">
+                        <label>
+                            <input type="checkbox" id="loading-help">
+                            I need help with loading and unloading
+                        </label>
+                        <small>Selecting help adds R100 (flat fee).</small>
+                    </div>
+
+                    <div class="cost-preview card">
+                        <h3>Estimated Cost</h3>
+                        <div id="move-cost-breakdown">
+                             <ul class="breakdown-list">
+                                <li><span>Vehicle Fee:</span> <span id="vehicle-fee">R 0.00</span></li>
+                                <li><span>Loading Help:</span> <span id="loading-fee">R 0.00</span></li>
+                                <li><span>Service Fee:</span> <span id="move-service-fee">R 10.00</span></li>
+                                <li class="total"><span>Total Price:</span> <span id="move-total-price">R 10.00</span></li>
+                            </ul>
+                        </div>
+                         <small>Final price depends on selected options.</small>
+                    </div>
+
+                    <button type="submit" class="submit-btn" style="margin-top: var(--spacing-md);">
+                        Review and Confirm Booking <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="assets/js/calculator.js"></script>
+    <script src="assets/js/booking.js"></script>
+</body>
+</html>

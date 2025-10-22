@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Verification - NovaXRides</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-route logo-icon"></i>
+                    <span>novaXrides</span>
+                </a>
+                <div class="nav-links">
+                    <a href="rider_dashboard.html">Dashboard</a>
+                    <a href="#" id="logout-btn">Logout</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="dashboard-content" style="max-width: 800px; margin: var(--spacing-lg) auto;">
+            <h1>Account Verification</h1>
+            <p>Please complete verification to unlock all features.</p>
+            
+            <div class="card" id="verification-status-card">
+                <h3>Current Status: <span id="status-text" class="status-not_verified">Not Verified</span></h3>
+                <p id="status-description">Your account is not yet verified. Please upload the required documents.</p>
+            </div>
+
+            <div id="verification-forms">
+                <div class="card" id="rider-verification-form">
+                    <h2>Rider Verification</h2>
+                    <form id="rider-docs-form">
+                        <div class="input-group">
+                            <label for="phone-number">Phone Number</label>
+                            <div class="verify-container">
+                                <input type="tel" id="phone-number" placeholder="e.g., +1234567890" required>
+                                <button type="button" class="btn secondary">Send Code</button>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                             <label for="id-document">Government-Issued ID</label>
+                             <p class="upload-description">Upload a clear photo of your ID card or passport.</p>
+                             <input type="file" id="id-document" accept="image/*,application/pdf" required>
+                        </div>
+                        <button type="submit" class="submit-btn">Submit Rider Documents</button>
+                    </form>
+                </div>
+
+                <div class="card" id="driver-verification-form" style="display: none; margin-top: var(--spacing-lg);">
+                    <h2>Driver Verification</h2>
+                    <form id="driver-docs-form">
+                         <div class="input-group">
+                             <label for="driver-license">Driver's License</label>
+                             <p class="upload-description">Upload a clear photo of the front of your license.</p>
+                             <input type="file" id="driver-license" accept="image/*,application/pdf" required>
+                        </div>
+                        <div class="input-group">
+                             <label for="car-papers">Vehicle Registration</label>
+                             <p class="upload-description">Upload proof of vehicle ownership and insurance.</p>
+                             <input type="file" id="car-papers" accept="image/*,application/pdf" required>
+                        </div>
+                        <button type="submit" class="submit-btn">Submit Driver Documents</button>
+                    </form>
+                </div>
+            </div>
+
+        </section>
+    </main>
+    <script src="assets/js/auth.js"></script>
+</body>
+</html>

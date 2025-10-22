@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirm Your Ride - NovaXRides</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/booking.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-route logo-icon"></i>
+                    <span>novaXrides</span>
+                </a>
+                <div class="nav-links">
+                    <a href="rider_dashboard.html">Dashboard</a>
+                    <a href="#" id="logout-btn">Logout</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="booking-details-container">
+            <h1>Driver Found!</h1>
+            <p>Your ride request has been accepted. Please review the final details and confirm your booking by paying.</p>
+            
+            <div class="trip-details-grid">
+                <div class="card trip-main-info">
+                    <div class="route-info">
+                        <div class="location-point">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span id="trip-origin">Origin Location</span>
+                        </div>
+                        <div class="route-line"></div>
+                        <div class="location-point">
+                            <i class="fas fa-flag"></i>
+                            <span id="trip-destination">Destination Location</span>
+                        </div>
+                    </div>
+                    <div class="trip-meta">
+                        <span><i class="fas fa-calendar-alt"></i> <span id="trip-date">Date</span></span>
+                        <span><i class="fas fa-clock"></i> <span id="trip-time">Time</span></span>
+                        <span><i class="fas fa-chair"></i> <span id="trip-seats">1 Seat</span></span>
+                    </div>
+                </div>
+
+                <div class="card driver-info">
+                    <h3>Your Driver</h3>
+                    <div class="driver-profile">
+                        <div class="profile-avatar"><i class="fas fa-user-circle"></i></div>
+                        <div>
+                            <h4 id="driver-name">Driver Name</h4>
+                            <span class="rating"><i class="fas fa-star"></i> <span id="driver-rating">N/A</span></span>
+                            <span class="status-badge status-verified" style="margin-top: 4px;"><i class="fas fa-check"></i> Verified Driver</span>
+                        </div>
+                    </div>
+                     <h4>Vehicle: <span id="vehicle-info">Make Model (Year)</span></h4>
+                     
+                     <button class="btn secondary" style="margin-top: var(--spacing-md); width: 100%;" disabled>
+                         <i class="fas fa-comments"></i> Chat with Driver (In-App)
+                     </button>
+                     <small style="text-align: center; display: block; margin-top: 4px;">Chat unlocks after payment</small>
+                </div>
+                
+                <div class="card cost-breakdown">
+                    <h3>Cost Breakdown (per passenger)</h3>
+                    <ul class="breakdown-list" id="cost-breakdown-list">
+                        <li><span>Fuel Cost Share:</span> <span id="cost-fuel">R 0.00</span></li>
+                        <li><span>Wear & Tear Share:</span> <span id="cost-wear">R 0.00</span></li>
+                        <li><span>Driver Time Share:</span> <span id="cost-time">R 0.00</span></li>
+                        <li><span>Tolls Share:</span> <span id="cost-tolls">R 0.00</span></li>
+                        <li><span>Base Fee Share:</span> <span id="cost-base">R 0.00</span></li>
+                        <li class="subtotal"><span>Driver Payout:</span> <span id="cost-driver-receive">R 0.00</span></li>
+                        <li><span>Platform Fee:</span> <span id="cost-platform">R 0.00</span></li>
+                        <li class="total"><span>Total Price:</span> <span id="cost-total">R 0.00</span></li>
+                    </ul>
+                     <small>This is a cost-sharing trip. The price ensures fair contribution to the driver's costs.</small>
+                    <button class="submit-btn" id="confirm-and-pay-btn">Confirm & Proceed to Payment</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="assets/js/booking.js"></script>
+</body>
+</html>

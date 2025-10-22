@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Vehicle - NovaXRides</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/booking.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-route logo-icon"></i>
+                    <span>novaXrides</span>
+                </a>
+                <div class="nav-links">
+                    <a href="driver_dashboard.html">Dashboard</a>
+                    <a href="#" id="logout-btn">Logout</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="page-form-container">
+            <h1>Add a New Vehicle</h1>
+            <p>Add your vehicle details for verification. All fields are required.</p>
+
+            <form id="add-vehicle-form" class="card" style="margin-top: 20px;">
+                <div id="form-message"></div>
+                
+                <h3>1. Vehicle Lookup (Beta)</h3>
+                <div class="input-group">
+                    <label for="car-suggest">Start typing your car make/model...</label>
+                    <input type="text" id="car-suggest" placeholder="e.g., Toyota Corolla 2019...">
+                    <div class="suggestions-box" id="suggestions-box"></div>
+                    <small>Select a suggestion to autofill details below.</small>
+                    <input type="hidden" id="consumption-source" value="manual">
+                </div>
+
+                <h3 style="margin-top: var(--spacing-lg);">2. Vehicle Details</h3>
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label for="make">Make</label>
+                        <input type="text" id="make" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="model">Model</label>
+                        <input type="text" id="model" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="year">Year</label>
+                        <input type="number" id="year" placeholder="e.g., 2019" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="variant">Variant</label>
+                        <input type="text" id="variant" placeholder="e.g., 1.8 Quest Auto">
+                    </div>
+                     <div class="input-group">
+                        <label for="fuel-type">Fuel Type</label>
+                        <select id="fuel-type" required>
+                            <option value="">Select...</option>
+                            <option value="petrol">Petrol</option>
+                            <option value="diesel">Diesel</option>
+                            <option value="electric">Electric</option>
+                            <option value="hybrid">Hybrid</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="consumption">Fuel Consumption (L/100km)</label>
+                        <input type="number" step="0.1" id="consumption" placeholder="e.g., 7.5" required>
+                         <small>Enter manually or use lookup above.</small>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: var(--spacing-lg);">3. Verification Documents</h3>
+                 <div class="form-grid">
+                    <div class="input-group">
+                        <label for="registration-number">Registration Number</label>
+                        <input type="text" id="registration-number" placeholder="e.g., GP 123 AB" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="car-photos">Vehicle Photos (Front, Back, Side)</label>
+                        <input type="file" id="car-photos" accept="image/*" multiple required>
+                         <small>Upload clear photos for verification.</small>
+                    </div>
+                 </div>
+
+                <button type="submit" class="submit-btn" id="add-vehicle-btn" style="margin-top: var(--spacing-lg);">
+                    <i class="fas fa-plus-circle"></i> Add Vehicle
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/vehicle.js"></script>
+</body>
+</html>

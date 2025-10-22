@@ -1,0 +1,253 @@
+/*
+ * File: dashboard.css
+ * Purpose: Styles for user and admin dashboards.
+ * UPDATED: Added styles for staff dashboard & new vehicle page.
+*/
+
+.dashboard-container {
+    display: flex;
+    gap: var(--spacing-lg);
+    align-items: flex-start;
+    padding-top: var(--spacing-lg);
+    padding-bottom: var(--spacing-lg);
+}
+
+.dashboard-sidebar {
+    flex: 0 0 280px;
+    position: sticky;
+    top: calc(var(--header-height) + var(--spacing-lg));
+}
+
+.profile-summary {
+    background: var(--surface);
+    padding: var(--spacing-lg);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--box-shadow);
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.profile-avatar {
+    font-size: 4rem;
+    color: var(--primary);
+    margin-bottom: var(--spacing-md);
+}
+
+.profile-summary h3 {
+    margin: 0;
+}
+
+.profile-summary p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.sidebar-nav {
+    background: var(--surface);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--box-shadow);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-nav a {
+    color: var(--text-primary);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-md);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.sidebar-nav a:hover {
+    background: var(--background);
+}
+
+.sidebar-nav a.active {
+    background: var(--primary);
+    color: var(--secondary);
+}
+
+.dashboard-content {
+    flex: 1;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-lg);
+}
+.page-header h1 {
+    margin: 0;
+}
+.page-header .btn {
+    width: auto;
+}
+
+.verification-alert {
+    background-color: #fff3cd;
+    border: 1px solid var(--primary);
+    color: #664d03;
+    margin-bottom: var(--spacing-lg);
+}
+
+.verification-alert h4 {
+    color: #664d03;
+    margin-bottom: var(--spacing-sm);
+}
+
+.verification-alert .btn.secondary {
+    margin-top: var(--spacing-md);
+    background: var(--primary);
+    color: var(--secondary);
+    font-weight: bold;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.stat-icon {
+    font-size: 2rem;
+    color: var(--primary);
+}
+
+.stat-info h4 {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+.stat-info p {
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+/* Verification Page */
+#verification-status-card {
+    margin-bottom: var(--spacing-lg);
+}
+#status-text {
+    font-weight: bold;
+}
+.upload-description {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-top: -4px;
+    margin-bottom: 4px;
+}
+.verify-container {
+    display: flex;
+    gap: 8px;
+}
+.verify-container .btn {
+    width: auto;
+    flex-shrink: 0;
+}
+
+/* Staff/Admin Dashboard */
+.staff-sidebar {
+    top: calc(var(--header-height) + var(--spacing-lg));
+}
+.admin-tab { cursor: pointer; }
+.admin-content-panel { display: none; }
+.admin-content-panel.active { display: block; }
+
+.table-container {
+    overflow-x: auto;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+th, td {
+    padding: var(--spacing-md);
+    border-bottom: 1px solid var(--border-color);
+}
+th {
+    font-weight: 700;
+    background-color: var(--background);
+}
+tbody tr:hover {
+    background-color: #f1f3f5;
+}
+.action-btn {
+    padding: 4px 8px;
+    border-radius: var(--border-radius-sm);
+    font-size: 0.8rem;
+    cursor: pointer;
+    border: none;
+    margin-right: 4px;
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 4px 8px;
+    border-radius: var(--border-radius-md);
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: inline-block;
+}
+.status-badge.status-verified, .status-badge.status-confirmed, .status-badge.status-succeeded, .status-badge.status-approved, .status-badge.status-active, .status-badge.status-paid {
+    background-color: #d1e7dd;
+    color: #0f5132;
+}
+.status-badge.status-pending {
+    background-color: #fff3cd;
+    color: #664d03;
+}
+.status-badge.status-not_verified, .status-badge.status-rejected, .status-badge.status-cancelled, .status-badge.status-declined {
+    background-color: #f8d7da;
+    color: #842029;
+}
+
+#status-text.status-verified { color: var(--success); }
+#status-text.status-pending { color: var(--primary-dark); }
+#status-text.status-not_verified, #status-text.status-rejected { color: var(--danger); }
+
+/* Vehicle Suggestions */
+.suggestions-box {
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    margin-top: -4px;
+    overflow: hidden;
+    background: var(--surface);
+    display: none;
+    position: absolute;
+    width: calc(100% - 4px); /* A bit of inset */
+    z-index: 10;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.suggestion-item {
+    padding: 10px 14px;
+    cursor: pointer;
+}
+.suggestion-item:hover {
+    background-color: var(--background);
+}
+.input-group {
+    position: relative;
+}
+
+@media (max-width: 992px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+    .dashboard-sidebar {
+        width: 100%;
+        position: static;
+    }
+}

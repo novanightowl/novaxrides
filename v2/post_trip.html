@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offer a Route - NovaXRides</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/booking.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-route logo-icon"></i>
+                    <span>novaXrides</span>
+                </a>
+                <div class="nav-links">
+                    <a href="driver_dashboard.html">Dashboard</a>
+                    <a href="#" id="logout-btn">Logout</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="page-form-container">
+            <h1>Offer a Route</h1>
+            <p>Share your long-distance travel plans and cover your costs.</p>
+
+             <div class="card verification-alert" id="verification-banner" style="display: none;">
+                <h4><i class="fas fa-exclamation-triangle"></i> Driver Verification Required</h4>
+                <p>You must complete driver verification and add a verified vehicle before you can post a route.</p>
+                <a href="verification.html" class="btn secondary">Complete Verification</a>
+                <a href="my_vehicles.html" class="btn secondary" style="margin-left: 10px;">Add Vehicle</a>
+            </div>
+
+            <form id="post-trip-form" class="card" style="margin-top: 20px;">
+                <div id="form-message"></div>
+                
+                <h3>Route Details</h3>
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label for="origin">Origin</label>
+                        <input type="text" id="origin" placeholder="e.g., Johannesburg" required class="cost-input">
+                    </div>
+                    <div class="input-group">
+                        <label for="destination">Destination</label>
+                        <input type="text" id="destination" placeholder="e.g., Cape Town" required class="cost-input">
+                    </div>
+                    <div class="input-group">
+                        <label for="departure-date">Departure Date</label>
+                        <input type="date" id="departure-date" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="departure-time">Departure Time</label>
+                        <input type="time" id="departure-time" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="available-seats">Available Seats for Riders</label>
+                        <select id="available-seats" required class="cost-input">
+                            <option value="1">1 Seat</option>
+                            <option value="2">2 Seats</option>
+                            <option value="3">3 Seats</option>
+                            <option value="4">4 Seats</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="vehicle">Your Active Vehicle</label>
+                        <select id="vehicle" required class="cost-input">
+                            <option value="">Select a verified vehicle</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: var(--spacing-lg);">Cost Factors</h3>
+                 <div class="form-grid">
+                     <div class="input-group">
+                        <label for="tolls">Estimated Tolls Cost</label>
+                        <input type="number" id="tolls" placeholder="e.g., 250" required class="cost-input">
+                    </div>
+                    <div class="input-group">
+                        <label for="bus-fare">Avg. Bus Fare (for cap)</label>
+                        <input type="number" id="bus-fare" placeholder="e.g., 600" required class="cost-input">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="trip-notes">Trip Notes (optional)</label>
+                    <textarea id="trip-notes" rows="3" placeholder="e.g., Luggage limitations, music preference, etc."></textarea>
+                </div>
+
+                <div class="cost-preview card" id="cost-preview-box">
+                    <h3>Estimated Price Calculation (per passenger)</h3>
+                    <p id="cost-preview-loader" style="display: none;"><i class="fas fa-spinner fa-spin"></i> Calculating...</p>
+                    <div id="cost-preview-details">
+                        <ul class="breakdown-list">
+                            <li><span>Fuel Cost:</span> <span id="preview-fuel">R 0.00</span></li>
+                            <li><span>Wear & Tear:</span> <span id="preview-wear">R 0.00</span></li>
+                            <li><span>Driver Time:</span> <span id="preview-time">R 0.00</span></li>
+                            <li><span>Tolls Share:</span> <span id="preview-tolls">R 0.00</span></li>
+                            <li><span>Base Fee Share:</span> <span id="preview-base">R 0.00</span></li>
+                            <li class="subtotal"><span>Subtotal (per seat):</span> <span id="preview-subtotal">R 0.00</span></li>
+                            <li id="preview-cap-li" style="display: none;"><span>Bus Fare Cap Applied:</span> <span id="preview-cap">R 0.00</span></li>
+                            <li class="subtotal"><span>Driver Payout / Seat:</span> <span id="preview-driver-receive">R 0.00</span></li>
+                            <li><span>Platform Fee:</span> <span id="preview-platform">R 0.00</span></li>
+                            <li class="total"><span>Final Passenger Price:</span> <span id="preview-total">R 0.00</span></li>
+                        </ul>
+                         <small id="preview-cap-note" style="color: var(--danger); display: none;">Note: Your asking price was capped by the bus fare.</small>
+                         <small id="preview-fill-note">Fill in all fields above to see price estimate.</small>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="post-trip-btn">
+                    <i class="fas fa-paper-plane"></i> Post Route
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <script src="assets/js/calculator.js"></script>
+    <script src="assets/js/booking.js"></script>
+</body>
+</html>

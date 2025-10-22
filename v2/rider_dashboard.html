@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rider Dashboard - NovaXRides</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-route logo-icon"></i>
+                    <span>novaXrides</span>
+                </a>
+                <div class="nav-links">
+                    <a href="index.html">Request a Ride</a>
+                    <a href="driver_dashboard.html">Driver Dashboard</a>
+                    <a href="#" id="logout-btn">Logout</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container dashboard-container">
+        <aside class="dashboard-sidebar">
+            <div class="profile-summary">
+                <div class="profile-avatar"><i class="fas fa-user"></i></div>
+                <h3 id="user-name">User Name</h3>
+                <p id="user-email">user@email.com</p>
+                <span id="user-verification-status" class="status-badge status-not_verified">Not Verified</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="rider_dashboard.html" class="active"><i class="fas fa-tachometer-alt"></i> Overview</a>
+                <a href="#"><i class="fas fa-road"></i> My Ride Requests</a>
+                <a href="#"><i class="fas fa-credit-card"></i> Payment History</a>
+                <a href="verification.html"><i class="fas fa-user-check"></i> Verification</a>
+            </nav>
+        </aside>
+
+        <section class="dashboard-content">
+            <h1>Rider Dashboard</h1>
+
+            <div class="card verification-alert" id="verification-banner" style="display: none;">
+                <h4><i class="fas fa-exclamation-triangle"></i> Account Not Verified</h4>
+                <p>You must complete verification before you can request a ride. Actions are restricted.</p>
+                <a href="verification.html" class="btn secondary">Complete Verification Now</a>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card stat-card">
+                    <div class="stat-icon"><i class="fas fa-road"></i></div>
+                    <div class="stat-info">
+                        <h4>Trips Taken</h4>
+                        <p>0</p>
+                    </div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-icon"><i class="fas fa-coins"></i></div>
+                    <div class="stat-info">
+                        <h4>Total Spent</h4>
+                        <p>0.00</p>
+                    </div>
+                </div>
+                 <div class="card stat-card">
+                    <div class="stat-icon"><i class="fas fa-star"></i></div>
+                    <div class="stat-info">
+                        <h4>Your Rating</h4>
+                        <p>N/A</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2>My Ride Requests</h2>
+                <div class="table-container">
+                    <table id="ride-requests-table">
+                        <thead>
+                            <tr>
+                                <th>Route</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ride-requests-list">
+                            </tbody>
+                    </table>
+                </div>
+                <a href="index.html" class="btn primary" style="margin-top: var(--spacing-md); width: auto;">Request a New Ride</a>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/booking.js"></script> 
+</body>
+</html>
